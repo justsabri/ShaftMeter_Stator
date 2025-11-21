@@ -780,7 +780,7 @@ I (.\Library\stm32f10x_wwdg.h)(0x559784E0)
 I (.\Library\misc.h)(0x559784E0)
 I (D:\keil5\ARM\ARM_Compiler_5.06u7\include\stdio.h)(0x5E8E3CC2)
 I (.\Bsp\bsp_usart_485.h)(0x685A6015)
-I (User\communication_protocol.h)(0x6900360D)
+I (User\communication_protocol.h)(0x69200CB4)
 I (.\Bsp\bsp_rpm.h)(0x6847C549)
 I (.\Fatfs\ff.h)(0x674077BE)
 I (.\Fatfs\ffconf.h)(0x6825AC03)
@@ -849,8 +849,8 @@ I (.\STM32_USB-FS-Device_Driver\inc\usb_mem.h)(0x5943A15B)
 I (.\STM32_USB-FS-Device_Driver\inc\usb_int.h)(0x5943A15B)
 I (.\Mass_Storage\inc\usb_istr.h)(0x5943A15B)
 F (.\User\stm32f10x_it.h)(0x559784D6)()
-F (.\User\communication_protocol.c)(0x6901AB1E)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\Bsp -I .\Fatfs -I .\STM32_USB-FS-Device_Driver\inc -I .\Mass_Storage\inc-ID:\keil5\packs\Keil\STM32F1xx_DFP\2.1.0\Device\Include-D__UVISION_VERSION="542" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\communication_protocol.o --omf_browse .\objects\communication_protocol.crf --depend .\objects\communication_protocol.d)
-I (User\communication_protocol.h)(0x6900360D)
+F (.\User\communication_protocol.c)(0x69200CC3)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\Bsp -I .\Fatfs -I .\STM32_USB-FS-Device_Driver\inc -I .\Mass_Storage\inc-ID:\keil5\packs\Keil\STM32F1xx_DFP\2.1.0\Device\Include-D__UVISION_VERSION="542" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\communication_protocol.o --omf_browse .\objects\communication_protocol.crf --depend .\objects\communication_protocol.d)
+I (User\communication_protocol.h)(0x69200CB4)
 I (D:\keil5\ARM\ARM_Compiler_5.06u7\include\stdio.h)(0x5E8E3CC2)
 I (.\Start\stm32f10x.h)(0x559784E0)
 I (.\Start\core_cm3.h)(0x559784E0)
@@ -881,6 +881,7 @@ I (.\Library\stm32f10x_usart.h)(0x559784E0)
 I (.\Library\stm32f10x_wwdg.h)(0x559784E0)
 I (.\Library\misc.h)(0x559784E0)
 I (.\Bsp\bsp_usart_485.h)(0x685A6015)
+I (.\Bsp\bsp_usart4_485.h)(0x69200998)
 I (.\Bsp\bsp_usart_24g.h)(0x685A76F5)
 I (D:\keil5\ARM\ARM_Compiler_5.06u7\include\string.h)(0x5E8E3CC2)
 I (D:\keil5\ARM\ARM_Compiler_5.06u7\include\stddef.h)(0x5E8E3CC2)
@@ -888,7 +889,7 @@ I (.\Bsp\bsp_systick.h)(0x6821AABF)
 I (User\data_process.h)(0x686E8176)
 I (.\Bsp\bsp_rpm.h)(0x6847C549)
 I (.\Bsp\bsp_adc1.h)(0x690027D0)
-F (.\User\communication_protocol.h)(0x6900360D)()
+F (.\User\communication_protocol.h)(0x69200CB4)()
 F (.\User\data_process.c)(0x68ABCD73)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\Bsp -I .\Fatfs -I .\STM32_USB-FS-Device_Driver\inc -I .\Mass_Storage\inc-ID:\keil5\packs\Keil\STM32F1xx_DFP\2.1.0\Device\Include-D__UVISION_VERSION="542" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\data_process.o --omf_browse .\objects\data_process.crf --depend .\objects\data_process.d)
 I (D:\keil5\ARM\ARM_Compiler_5.06u7\include\stdio.h)(0x5E8E3CC2)
 I (D:\keil5\ARM\ARM_Compiler_5.06u7\include\stdint.h)(0x5E8E3CC2)
@@ -1023,7 +1024,7 @@ I (.\Library\stm32f10x_usart.h)(0x559784E0)
 I (.\Library\stm32f10x_wwdg.h)(0x559784E0)
 I (.\Library\misc.h)(0x559784E0)
 I (.\User\data_process.h)(0x686E8176)
-I (.\User\communication_protocol.h)(0x6900360D)
+I (.\User\communication_protocol.h)(0x69200CB4)
 F (.\Bsp\bsp_sdio_sdcard.c)(0x6826F504)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\Bsp -I .\Fatfs -I .\STM32_USB-FS-Device_Driver\inc -I .\Mass_Storage\inc-ID:\keil5\packs\Keil\STM32F1xx_DFP\2.1.0\Device\Include-D__UVISION_VERSION="542" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\bsp_sdio_sdcard.o --omf_browse .\objects\bsp_sdio_sdcard.crf --depend .\objects\bsp_sdio_sdcard.d)
 I (Bsp\bsp_sdio_sdcard.h)(0x6551E2F5)
 I (.\Start\stm32f10x.h)(0x559784E0)
@@ -1216,6 +1217,39 @@ I (.\Library\stm32f10x_usart.h)(0x559784E0)
 I (.\Library\stm32f10x_wwdg.h)(0x559784E0)
 I (.\Library\misc.h)(0x559784E0)
 I (D:\keil5\ARM\ARM_Compiler_5.06u7\include\stdio.h)(0x5E8E3CC2)
+F (.\Bsp\bsp_usart4_485.c)(0x69200A89)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\Bsp -I .\Fatfs -I .\STM32_USB-FS-Device_Driver\inc -I .\Mass_Storage\inc-ID:\keil5\packs\Keil\STM32F1xx_DFP\2.1.0\Device\Include-D__UVISION_VERSION="542" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\bsp_usart4_485.o --omf_browse .\objects\bsp_usart4_485.crf --depend .\objects\bsp_usart4_485.d)
+I (D:\keil5\ARM\ARM_Compiler_5.06u7\include\stdio.h)(0x5E8E3CC2)
+I (Bsp\bsp_usart4_485.h)(0x69200998)
+I (.\Start\stm32f10x.h)(0x559784E0)
+I (.\Start\core_cm3.h)(0x559784E0)
+I (D:\keil5\ARM\ARM_Compiler_5.06u7\include\stdint.h)(0x5E8E3CC2)
+I (.\Start\system_stm32f10x.h)(0x559784E0)
+I (.\User\stm32f10x_conf.h)(0x559784D5)
+I (.\Library\stm32f10x_adc.h)(0x559784E0)
+I (.\Library\stm32f10x_bkp.h)(0x559784E0)
+I (.\Library\stm32f10x_can.h)(0x559784E0)
+I (.\Library\stm32f10x_cec.h)(0x559784E0)
+I (.\Library\stm32f10x_crc.h)(0x559784E0)
+I (.\Library\stm32f10x_dac.h)(0x559784E0)
+I (.\Library\stm32f10x_dbgmcu.h)(0x559784E0)
+I (.\Library\stm32f10x_dma.h)(0x559784E0)
+I (.\Library\stm32f10x_exti.h)(0x559784E0)
+I (.\Library\stm32f10x_flash.h)(0x559784E0)
+I (.\Library\stm32f10x_fsmc.h)(0x559784E0)
+I (.\Library\stm32f10x_gpio.h)(0x559784E0)
+I (.\Library\stm32f10x_i2c.h)(0x559784E0)
+I (.\Library\stm32f10x_iwdg.h)(0x559784E0)
+I (.\Library\stm32f10x_pwr.h)(0x559784E0)
+I (.\Library\stm32f10x_rcc.h)(0x559784E0)
+I (.\Library\stm32f10x_rtc.h)(0x559784E0)
+I (.\Library\stm32f10x_sdio.h)(0x559784E0)
+I (.\Library\stm32f10x_spi.h)(0x559784E0)
+I (.\Library\stm32f10x_tim.h)(0x559784E0)
+I (.\Library\stm32f10x_usart.h)(0x559784E0)
+I (.\Library\stm32f10x_wwdg.h)(0x559784E0)
+I (.\Library\misc.h)(0x559784E0)
+I (Bsp\bsp_systick.h)(0x6821AABF)
+F (.\Bsp\bsp_usart4_485.h)(0x69200998)()
 F (.\Fatfs\diskio.c)(0x6826D813)(--c99 --gnu -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\Bsp -I .\Fatfs -I .\STM32_USB-FS-Device_Driver\inc -I .\Mass_Storage\inc-ID:\keil5\packs\Keil\STM32F1xx_DFP\2.1.0\Device\Include-D__UVISION_VERSION="542" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\diskio.o --omf_browse .\objects\diskio.crf --depend .\objects\diskio.d)
 I (Fatfs\ff.h)(0x674077BE)
 I (Fatfs\ffconf.h)(0x6825AC03)

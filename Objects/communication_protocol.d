@@ -31,6 +31,7 @@
 .\objects\communication_protocol.o: .\Library\stm32f10x_wwdg.h
 .\objects\communication_protocol.o: .\Library\misc.h
 .\objects\communication_protocol.o: .\Bsp\bsp_usart_485.h
+.\objects\communication_protocol.o: .\Bsp\bsp_usart4_485.h
 .\objects\communication_protocol.o: .\Bsp\bsp_usart_24g.h
 .\objects\communication_protocol.o: D:\keil5\ARM\ARM_Compiler_5.06u7\Bin\..\include\string.h
 .\objects\communication_protocol.o: D:\keil5\ARM\ARM_Compiler_5.06u7\Bin\..\include\stddef.h

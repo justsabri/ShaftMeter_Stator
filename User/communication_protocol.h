@@ -70,6 +70,7 @@ void Protocol_GetAndProcess485Data(void);
 void Protocol_Get485Data(uint16_t addr, uint16_t *count, uint8_t *data);
 void Protocol_Save485Data(uint16_t addr, uint8_t *data, uint16_t data_count);
 void Protocol_Send485Data(struct frame *f);
+void Protocol_Send4854Data(struct frame *f);
 void Protocol_GetAndProcess24gData(void);
 void temp_send24gdata(void);
 void Protocol_StartSampling(void);

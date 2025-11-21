@@ -1,6 +1,7 @@
 
 #include "communication_protocol.h"
 #include "bsp_usart_485.h"
+#include "bsp_usart4_485.h"
 #include "bsp_usart_24g.h"
 #include <string.h>
 #include <stddef.h>
@@ -121,6 +122,7 @@ void Save_Params_To_Flash(rs485_params *params) {
 void Protocol_Init() {
     SysTick_Init();
     Usart_485_init();
+		Usart4_485_init();
     Usart_24G_init();
 
     // 从flash中读取参数
@@ -220,6 +222,82 @@ void Protocol_GetAndProcess485Data() {
                 f.addr[1] = buf[3];
                 f.reg_count = reg_count;
                 Protocol_Send485Data(&f);
+                break;
+            }
+            default:
+                printf("unknown func code %x", func);
+
+        }
+    }
+}
+
+void Protocol_GetAndProcess4854Data() {
+    uint16_t len = 0;
+    
+    uint8_t * buf = RS485_4_TryGetData(&len);
+    
+    if (len < 8 || buf == NULL) {
+        return;
+    }
+//    printf("%d\n", len);
+    uint16_t crc_calc = Protocol_CRC16(buf, len - 2);
+    uint16_t crc_recv = buf[len - 2] | (buf[len - 1] << 8);
+//    printf("p2\n");
+    if (crc_calc != crc_recv && len >= 8) {
+        printf("CRC错误 %d %02x %02x %02x %02x %02x %02x %02x %02x, %x %x \n", len, buf[0], buf[1], buf[2], buf[3], buf[4], buf[5], buf[6], buf[7], crc_calc, crc_recv);
+    } else if (buf[0] == MODBUS_SLAVE_ADDR) {
+        uint8_t func = buf[1];
+//        printf("CRC %d %02x %02x %02x %02x %02x %02x %02x %02x, %x %x \n", len, buf[0], buf[1], buf[2], buf[3], buf[4], buf[5], buf[6], buf[7], crc_calc, crc_recv);
+        switch(func) {
+            case 0x03:
+            {
+//                printf("Corr %02x %02x %02x %02x %02x %02x %02x %02x\n", buf[0], buf[1], buf[2], buf[3], buf[4], buf[5], buf[6], buf[7]);
+//                uint16_t byte_count = (buf[5] | (buf[4] << 8)) * 2;
+                uint16_t addr = buf[2] << 8 | buf[3];
+                uint8_t data[MODBUS_MAX_DATA_LEN];
+                uint16_t data_count = 0;
+//                printf("返回 %d 字节\r\n", byte_count);
+                Protocol_Get485Data(addr, &data_count, data);
+
+                struct frame f;
+                f.slave = MODBUS_SLAVE_ADDR;
+                f.func_code = 0x03;
+                f.data_count = data_count;
+                f.data = data;
+                Protocol_Send4854Data(&f);
+                break;
+            }
+            case 0x06:
+            {
+                uint16_t addr = buf[2] << 8 | buf[3];
+                // uint16_t data = buf[5] | (buf[4] << 8);
+                Protocol_Save485Data(addr, &buf[4], 2);
+                
+                struct frame f;
+                f.slave = MODBUS_SLAVE_ADDR;
+                f.func_code = 0x06;
+                f.addr[0] = buf[2];
+                f.addr[1] = buf[3];
+                f.data_count = 2;
+                f.data = &buf[4];
+                Protocol_Send4854Data(&f);
+                break;
+            }
+            case 0x10:
+            {
+                uint16_t addr = buf[2] << 8 | buf[3];
+                uint16_t reg_count = buf[5] | (buf[4] << 8);
+                uint8_t data_count = buf[6];
+//                printf("data %.2f\n", *(float*)&buf[7]);
+                Protocol_Save485Data(addr, &buf[7], data_count);
+                
+                struct frame f;
+                f.slave = MODBUS_SLAVE_ADDR;
+                f.func_code = 0x10;
+                f.addr[0] = buf[2];
+                f.addr[1] = buf[3];
+                f.reg_count = reg_count;
+                Protocol_Send4854Data(&f);
                 break;
             }
             default:
@@ -409,6 +487,55 @@ void Protocol_Send485Data(struct frame *f) {
     }
 //    printf("send %x %x %x %x %x %x %x %x\n", frame[0], frame[1], frame[2], frame[3], frame[4], frame[5], frame[6], frame[7]);
     RS485_SendData(frame, len);
+}
+
+void Protocol_Send4854Data(struct frame *f) {
+    uint8_t frame[256];  // 注意长度限制
+    uint16_t len = 0;
+    uint16_t crc = 0;
+    switch(f->func_code) {
+        case 0x03:
+            frame[0] = f->slave;
+            frame[1] = f->func_code;
+            frame[2] = f->data_count;
+            for (int i = 0; i < f->data_count; i++) {
+                frame[3 + i] = f->data[i];
+            }
+            len = 3 + f->data_count;
+            crc = Protocol_CRC16(frame, len);
+            frame[len++] = crc & 0xFF;
+            frame[len++] = (crc >> 8) & 0xFF;
+            break;
+        case 0x06:
+            frame[0] = f->slave;
+            frame[1] = f->func_code;
+            frame[2] = f->addr[0];
+            frame[3] = f->addr[1];
+            for (int i = 0; i < f->data_count; i++) {
+                frame[4 + i] = f->data[i];
+            }
+            len = 4 + f->data_count;
+            crc = Protocol_CRC16(frame, len);
+            frame[len++] = crc & 0xFF;
+            frame[len++] = (crc >> 8) & 0xFF;
+            break;
+        case 0x10:
+            frame[0] = f->slave;
+            frame[1] = f->func_code;
+            frame[2] = f->addr[0];
+            frame[3] = f->addr[1];
+            frame[4] = (f->reg_count >> 8) & 0xFF;
+            frame[5] = f->reg_count & 0xFF;
+            crc = Protocol_CRC16(frame, 6);
+            frame[6] = crc & 0xFF;
+            frame[7] = (crc >> 8) & 0xFF;
+            len = 8;
+            break;
+        default:
+            break;
+    }
+//    printf("send %x %x %x %x %x %x %x %x\n", frame[0], frame[1], frame[2], frame[3], frame[4], frame[5], frame[6], frame[7]);
+    RS485_4_SendData(frame, len);
 }
 
 void query_avg_power(void* data) {
@@ -668,6 +795,7 @@ void Protocol_SetSamplingFreq(uint16_t freq) {
 void data_transaction() {
     Protocol_GetAndProcess24gData();
     Protocol_GetAndProcess485Data();
+		Protocol_GetAndProcess4854Data();
 
 		update_board_voltage();
     cal_data_per_second();

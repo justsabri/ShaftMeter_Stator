@@ -789,6 +789,16 @@
               <FileType>1</FileType>
               <FilePath>.\Bsp\bsp_adc1.c</FilePath>
             </File>
+            <File>
+              <FileName>bsp_usart4_485.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Bsp\bsp_usart4_485.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_usart4_485.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Bsp\bsp_usart4_485.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

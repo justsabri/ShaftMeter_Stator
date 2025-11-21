@@ -38,6 +38,7 @@
 ".\objects\bsp_ds3231.o"
 ".\objects\bsp_watchdog.o"
 ".\objects\bsp_adc1.o"
+".\objects\bsp_usart4_485.o"
 ".\objects\diskio.o"
 ".\objects\ff.o"
 ".\objects\ffsystem.o"
